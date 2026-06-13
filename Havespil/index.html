@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Havespillet</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Haveoversigt">
+        <div>
+          <p class="eyebrow">Havespillet</p>
+          <h1>Plant din egen have</h1>
+        </div>
+        <div class="stats" aria-label="Point og mål">
+          <div>
+            <span id="score">0</span>
+            <small>havepoint</small>
+          </div>
+          <div>
+            <span id="coverage">0/12</span>
+            <small>blomstringsmåneder</small>
+          </div>
+          <div>
+            <span id="balance">0%</span>
+            <small>balance</small>
+          </div>
+        </div>
+        <form class="profile-login" id="profileForm" aria-label="Spillerprofil">
+          <label for="profileName">Profil</label>
+          <div>
+            <input id="profileName" name="profileName" type="text" maxlength="18" placeholder="Dit navn" autocomplete="off" />
+            <button type="submit">Log ind</button>
+          </div>
+          <small id="activeProfile">Gæst</small>
+        </form>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel catalog-panel" aria-label="Plantekatalog">
+          <div class="panel-header">
+            <h2>Planter</h2>
+            <select id="typeFilter" aria-label="Filtrer efter plantetype">
+              <option value="alle">Alle</option>
+              <option value="Blomst">Blomster</option>
+              <option value="Staude">Stauder</option>
+              <option value="Busk">Buske</option>
+              <option value="Træ">Træer</option>
+            </select>
+          </div>
+          <div class="plant-list" id="plantList"></div>
+        </aside>
+
+        <section class="garden-wrap" aria-label="Din have">
+          <div class="garden-toolbar">
+            <button class="tool-button active" id="plantMode" type="button" title="Plant">
+              <span aria-hidden="true">+</span>
+            </button>
+            <button class="tool-button" id="eraseMode" type="button" title="Fjern plante">
+              <span aria-hidden="true">x</span>
+            </button>
+            <button class="tool-button" id="clearGarden" type="button" title="Ryd haven">
+              <span aria-hidden="true">↺</span>
+            </button>
+          </div>
+          <div class="garden-scene" aria-label="Have med bed og lille hus">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="house" aria-hidden="true">
+              <div class="roof"></div>
+              <div class="chimney"></div>
+              <div class="house-body">
+                <span class="window window-left"></span>
+                <span class="window window-right"></span>
+                <span class="door"></span>
+              </div>
+            </div>
+            <div class="tree-back tree-left" aria-hidden="true"></div>
+            <div class="tree-back tree-right" aria-hidden="true"></div>
+            <div class="fence" aria-hidden="true"></div>
+            <div class="path" aria-hidden="true"></div>
+            <div class="garden" id="garden" aria-label="Havegitter"></div>
+            <div class="pond" aria-hidden="true"></div>
+          </div>
+          <div class="season-strip" id="seasonStrip" aria-label="Blomstringskalender"></div>
+        </section>
+
+        <aside class="panel info-panel" aria-label="Planteinformation">
+          <div id="plantInfo"></div>
+          <div class="goal-box">
+            <h2>Haveopgaver</h2>
+            <ul id="goals"></ul>
+          </div>
+          <div class="goal-box leaderboard-box">
+            <h2>Konkurrence</h2>
+            <ol id="leaderboard"></ol>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="plantCardTemplate">
+      <button class="plant-card" type="button">
+        <span class="plant-icon"></span>
+        <span>
+          <strong></strong>
+          <small></small>
+        </span>
+      </button>
+    </template>
+
+    <script src="game.js"></script>
+  </body>
+</html>
